@@ -2,9 +2,9 @@
 
 > **Maturity & Scope Disclosure (Honest Status)**
 >
-> - **NexEngine Core:** `v0.9.0-beta.2` (`8390b9f`, proprietary core daemon `nexd`, CLI `nex`, Console, and Sentinel).
+> - **NexEngine Core:** `v0.9.0-beta.3` (proprietary core daemon `nexd`, CLI `nex`, Console, and Sentinel).
 > - **Nex Desktop:** `v0.10.0-native.11` (macOS Apple Virtualization.framework desktop runtime).
-> - **Formal GA Subsystems:** **`0`** (`12` Production Core subsystems are `beta`; `10` subsystems — `vm`, `tee`, `sial_cache`, `wasmpool`, `ai_sandbox`, `models`, `chaos`, `forensics`, `edge`, and `sync` — are `experimental`).
+> - **Formal GA Subsystems:** **`0`** (`22/22` wired `nexd` subsystems are `beta`; `0` `experimental`; `6` hardware-capability-gated beta — `vm`, `tee`, `sial_cache`, `models`, `ai_sandbox`, `federation` — report live host availability via `GET /v1/subsystems`).
 > - **Veyndi Sentinel:** `v0.1.0-rc6` — G3 Production Certification is currently **BLOCKED** pending external lab, live provider, 30-day SLO, legal rights, CI SLSA L3, and multi-role sign-off gates.
 > - **Compliance:** No external SOC 2 Type II, PCI-DSS AOC, FedRAMP ATO, or CMVP FIPS 140-3 certificate has been issued yet.
 > - **License of *this* repository:** **Apache-2.0** (see [`LICENSE`](LICENSE)). This repository contains public benchmark methodology, read-only metric collectors, and synthetic demo documentation only. The NexEngine core engine (`nexd`, `nex`, Console, Sentinel) remains proprietary; thin client adapters (`@veyndnex/sandbox`, `nex-sandbox`, `setup-nex`) are separately carved out under Apache-2.0.
@@ -33,7 +33,7 @@ This staging repository gives engineers, reviewers, and CISOs three reproducible
 
 ## 60-Second Quick Start
 
-Install NexEngine Core (`v0.9.0-beta.2`) on Linux or macOS:
+Install NexEngine Core (`v0.9.0-beta.3`) on Linux or macOS:
 
 ```bash
 curl -fsSL https://get.veyndnex.com | sudo sh

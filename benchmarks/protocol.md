@@ -61,7 +61,7 @@ Measure and report each phase independently:
 
 1. **Image acquisition:** Pull pinned digest into an empty content store (or explicitly mark cache-hit if measuring warm registry mirror).
 2. **Full cold start:** Create + start + container PID 1 ready with image absent from local cache (or separate `pull` + `create+start` clearly).
-3. **Checkpoint restoration (optional / hardware-gated):** Restore from a pre-captured snapshot/CRIU image. Mark **`EXCLUDED — hardware/subsystem experimental`** when Linux KVM/CRIU is unavailable.
+3. **Checkpoint restoration (optional / hardware-gated):** Restore from a pre-captured snapshot/CRIU image. Mark **`EXCLUDED — hardware-capability-gated beta (KVM/CRIU unavailable on host)`** when Linux KVM/CRIU is unavailable.
 4. **First correct output:** Monotonic duration from invocation until the workload produces a verified expected response (e.g., deterministic stdout sentinel or HTTP 200 payload match) and exits/passes healthcheck.
 
 ---
