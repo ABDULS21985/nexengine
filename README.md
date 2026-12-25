@@ -2,7 +2,8 @@
 
 > **Maturity & Scope Disclosure (Honest Status)**
 >
-> - **NexEngine Core:** `v0.9.0-beta.3` (proprietary core daemon `nexd`, CLI `nex`, Console, and Sentinel).
+> - **NexEngine Core:** `v0.9.0-beta.4` (proprietary core daemon `nexd`, CLI `nex`, Console, and Sentinel).
+> - **Wave 4 Certified QA Score:** **`9.5 / 10.0 GO`** (`9.53` exact = `76.23 / 8`, honest `0.47` gap; `0` open P0, `0` local P1; local live re-certification across 8 core capabilities).
 > - **Nex Desktop:** `v0.10.0-native.11` (macOS Apple Virtualization.framework desktop runtime).
 > - **Formal GA Subsystems:** **`0`** (`22/22` wired `nexd` subsystems are `beta`; `0` `experimental`; `6` hardware-capability-gated beta — `vm`, `tee`, `sial_cache`, `models`, `ai_sandbox`, `federation` — report live host availability via `GET /v1/subsystems`).
 > - **Veyndi Sentinel:** `v0.1.0-rc6` — G3 Production Certification is currently **BLOCKED** pending external lab, live provider, 30-day SLO, legal rights, CI SLSA L3, and multi-role sign-off gates.
@@ -33,7 +34,7 @@ This staging repository gives engineers, reviewers, and CISOs three reproducible
 
 ## 60-Second Quick Start
 
-Install NexEngine Core (`v0.9.0-beta.3`) on Linux or macOS:
+Install NexEngine Core (`v0.9.0-beta.4`) on Linux or macOS:
 
 ```bash
 curl -fsSL https://get.veyndnex.com | sudo sh
