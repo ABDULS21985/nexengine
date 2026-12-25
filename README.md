@@ -41,6 +41,14 @@ nex version
 nex doctor
 ```
 
+Or install via Homebrew (macOS & Linux CLI + Apple-notarized Nex Desktop):
+
+```bash
+brew tap ABDULS21985/nex
+brew install nex
+brew install --cask nex-desktop   # macOS 13 Ventura+ Universal (.dmg)
+```
+
 ## Owned Public Production & UAT Proof
 
 These are **owned, publicly reachable deployments** running on NexEngine (isolated namespaces on Linux). They are shared as live operational proof — *not* as synthetic benchmarks, third-party audits, or formal SLAs:
@@ -113,12 +121,3 @@ Both scripts are strictly read-only, require no `sudo`, inspect no secrets or en
 ## Publishing Note
 
 `publish-github-repo.sh` performs pre-flight integrity checks (Apache-2.0 checksum, `bash -n`, secret/IP scan) and runs in **dry-run mode by default**. Passing `--execute` is required to create a GitHub repository or push commits.
-
-## Additional Directories in This Public Repository
-
-- `adapters/vercel-ai-sandbox/` — Apache-2.0 TypeScript / Vercel AI SDK adapter (`@veyndnex/sandbox`)
-- `adapters/nex-sandbox-py/` — Apache-2.0 Python SDK adapter (`nex-sandbox`)
-- `adapters/setup-nex/` — Apache-2.0 GitHub Action (`ABDULS21985/setup-nex@v1`, tagged `v1.0.2`)
-- `examples/ai-agent-sandbox/` — Self-contained simulated AI coding agent isolation demo
-- `examples/governed-agent-demo/` — Synthetic governed-agent loan portfolio demo harness (`setup.sh`, `reset.sh`, `verify.py`)
-- `examples/integrations/` — Framework integration snippets (Anthropic, CrewAI, LangChain, MCP, OpenAI Agents, CI)
