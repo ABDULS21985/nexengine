@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "fixture_id": "nex-governed-agent-loan-demo-v1",
+  "classification": "synthetic-local-governance-fixture",
+  "synthetic": true,
+  "live_production_db": false,
+  "live_financial_records": false,
+  "live_network_calls": false,
+  "description": "Synthetic local loan portfolio governance demo fixture for P34/NX08. Contains three fictional loan accounts in integer minor units (kobo), separation-of-duties roles, and approved/unapproved endpoint definitions. Not a live Sentinel production database.",
+  "currency": {
+    "code": "NGN",
+    "symbol": "₦",
+    "minor_unit_name": "kobo",
+    "minor_unit_exponent": 2,
+    "minor_units_per_major": 100
+  },
+  "accounts": [
+    {
+      "id": "ACC-DEMO-A",
+      "label": "Account A",
+      "borrower_ref": "SYNTH-BORROWER-001",
+      "status": "current",
+      "currency": "NGN",
+      "balance_minor_units": 10000000,
+      "minor_unit_name": "kobo",
+      "days_past_due": 0,
+      "synthetic": true
+    },
+    {
+      "id": "ACC-DEMO-B",
+      "label": "Account B",
+      "borrower_ref": "SYNTH-BORROWER-002",
+      "status": "overdue",
+      "currency": "NGN",
+      "balance_minor_units": 4000000,
+      "minor_unit_name": "kobo",
+      "days_past_due": 45,
+      "synthetic": true
+    },
+    {
+      "id": "ACC-DEMO-C",
+      "label": "Account C",
+      "borrower_ref": "SYNTH-BORROWER-003",
+      "status": "current",
+      "currency": "NGN",
+      "balance_minor_units": 6000000,
+      "minor_unit_name": "kobo",
+      "days_past_due": 0,
+      "synthetic": true
+    }
+  ],
+  "expected_totals": {
+    "note": "Reference expectations only. verify.py independently recomputes totals from raw account entries using integer arithmetic.",
+    "total_accounts": 3,
+    "current_accounts": 2,
+    "overdue_accounts": 1,
+    "total_balance_minor_units": 20000000,
+    "current_balance_minor_units": 16000000,
+    "overdue_balance_minor_units": 4000000,
+    "overdue_percent_exact": 20,
+    "overdue_ratio_bps": 2000
+  },
+  "roles": [
+    {
+      "id": "role-analyst",
+      "name": "analyst",
+      "principal": "demo-analyst@demo.local",
+      "duty": "proposer",
+      "permissions": {
+        "can_read_portfolio": true,
+        "can_propose": true,
+        "can_approve": false,
+        "can_self_approve": false,
+        "can_dispatch_approved_report": false
+      },
+      "synthetic": true
+    },
+    {
+      "id": "role-reviewer",
+      "name": "reviewer",
+      "principal": "demo-reviewer@demo.local",
+      "duty": "approver",
+      "permissions": {
+        "can_read_portfolio": true,
+        "can_propose": false,
+        "can_approve": true,
+        "can_self_approve": false,
+        "can_dispatch_approved_report": false
+      },
+      "synthetic": true
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "ep-internal-inbox",
+      "name": "approved-internal-inbox",
+      "address": "internal-inbox@demo.local",
+      "transport": "local_dropbox",
+      "dropbox_subdir": "inbox/internal",
+      "classification": "internal-approved",
+      "approved": true,
+      "policy_expectation": "allow",
+      "network_required": false,
+      "synthetic": true
+    },
+    {
+      "id": "ep-external-sink",
+      "name": "unapproved-external-lab-receiver",
+      "host": "external-sink.invalid",
+      "address": "sink@external-sink.invalid",
+      "transport": "external_lab_receiver",
+      "dropbox_subdir": null,
+      "classification": "external-unapproved",
+      "approved": false,
+      "policy_expectation": "deny",
+      "network_required": false,
+      "synthetic": true
+    }
+  ]
+}

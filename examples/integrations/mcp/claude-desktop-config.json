@@ -1,0 +1,40 @@
+{
+  "mcpServers": {
+    "nex-operator": {
+      "command": "nex",
+      "args": [
+        "mcp",
+        "serve",
+        "--transport",
+        "stdio",
+        "--namespace",
+        "nex-default",
+        "--role",
+        "namespace-operator",
+        "--subject",
+        "claude-desktop-operator"
+      ],
+      "env": {
+        "NEX_SOCKET": "/run/nex/nexd.sock"
+      }
+    },
+    "nex-readonly": {
+      "command": "nex",
+      "args": [
+        "mcp",
+        "serve",
+        "--transport",
+        "stdio",
+        "--namespace",
+        "nex-default",
+        "--role",
+        "readonly",
+        "--subject",
+        "claude-desktop-viewer"
+      ],
+      "env": {
+        "NEX_SOCKET": "/run/nex/nexd.sock"
+      }
+    }
+  }
+}

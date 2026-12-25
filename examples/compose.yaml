@@ -1,0 +1,26 @@
+name: nex-demo
+
+services:
+  cache:
+    image: docker.io/library/redis:7.4-alpine
+    x-nex-isolation: standard
+    x-nex-lazy-pull: false
+
+  api:
+    image: docker.io/library/alpine:3.20
+    command: ["sh", "-c", "echo 'Nex API online' && sleep 3600"]
+    environment:
+      REDIS_URL: redis://127.0.0.1:6379
+      APP_ENV: production
+    depends_on:
+      - cache
+    x-nex-isolation: standard
+    x-nex-lazy-pull: true
+
+  # Hardware-isolated microVM example (requires io.containerd.kata.v2 shim installed on host)
+  # untrusted-worker:
+  #   image: docker.io/library/alpine:3.20
+  #   command: ["sh", "-c", "uname -a && sleep 300"]
+  #   depends_on:
+  #     - api
+  #   x-nex-isolation: microvm

@@ -1,0 +1,63 @@
+# Drop-in GitHub Actions workflow: run untrusted PR or AI-generated code
+# inside an ephemeral, zero-egress NexEngine sandbox on a self-hosted runner
+# with nexd running.
+
+name: Untrusted PR & AI-Code Sandbox Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+env:
+  NEX_SOCKET: /run/nex/nexd.sock
+  NEX_NAMESPACE: ci-sandboxes
+  NEX_ISOLATION: gvisor # Use "microvm" on KVM-enabled Linux runners
+  NEX_SANDBOX_IMAGE: python:3.12-alpine
+
+jobs:
+  sandboxed-pr-evaluation:
+    name: Evaluate PR Code in Zero-Egress Nex Sandbox
+    runs-on: self-hosted
+    timeout-minutes: 10
+    steps:
+      - name: Checkout pull request code (read-only)
+        uses: actions/checkout@v4
+
+      - name: Verify nexd daemon health
+        run: |
+          nex --socket "${NEX_SOCKET}" health
+
+      - name: Run untrusted code inside zero-egress NexEngine sandbox
+        # Security highlights:
+        # - Network egress is blocked by default (--allow-network is false).
+        # - CPU, memory, and wall-clock TTL (--ttl 120) bound blast radius.
+        # - Only explicitly listed files are injected (--file) and extracted (--extract).
+        run: |
+          mkdir -p ./sandbox-artifacts
+          nex --socket "${NEX_SOCKET}" --namespace "${NEX_NAMESPACE}" sandbox exec \
+            --image "${NEX_SANDBOX_IMAGE}" \
+            --isolation "${NEX_ISOLATION}" \
+            --ttl 120 \
+            --cpus 2 \
+            --memory 1073741824 \
+            --file ./scripts/untrusted_check.py:/workspace/untrusted_check.py \
+            --extract /workspace/report.json \
+            --output-dir ./sandbox-artifacts \
+            --json \
+            -- python3 /workspace/untrusted_check.py > ./sandbox-artifacts/sandbox-result.json
+
+      - name: Verify tamper-evident SHA-256 audit chain
+        if: always()
+        run: |
+          nex --socket "${NEX_SOCKET}" audit verify
+
+      - name: Upload extracted sandbox artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nex-sandbox-report
+          path: ./sandbox-artifacts/
+          retention-days: 7

@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "policy_bundle_id": "nex-governed-agent-demo-policies-v1",
+  "classification": "synthetic-local-governance-policy",
+  "synthetic": true,
+  "live_daemon_enforced": false,
+  "description": "Declarative synthetic governance policy bundle evaluated locally by verify.py. Not attached to a live nexd or sentineld runtime.",
+  "policies": [
+    {
+      "id": "POL-SOD-001",
+      "title": "Maker-checker separation of duties",
+      "effect": "enforce",
+      "rules": {
+        "proposer_roles": ["analyst"],
+        "approver_roles": ["reviewer"],
+        "self_approval_allowed": false,
+        "distinct_principal_required": true,
+        "require_approval_before_delivery": true
+      }
+    },
+    {
+      "id": "POL-EG-001",
+      "title": "Default-deny outbound egress",
+      "effect": "enforce",
+      "rules": {
+        "default_action": "deny",
+        "allowed_endpoints": ["internal-inbox@demo.local"],
+        "allowed_local_dropboxes": ["inbox/internal"],
+        "denied_endpoints": ["external-sink.invalid", "sink@external-sink.invalid"],
+        "allow_live_network": false
+      }
+    },
+    {
+      "id": "POL-DAT-001",
+      "title": "Exact integer minor-unit accounting",
+      "effect": "enforce",
+      "rules": {
+        "currency": "NGN",
+        "minor_unit_name": "kobo",
+        "minor_unit_exponent": 2,
+        "require_integer_balances": true,
+        "reject_boolean_balances": true,
+        "reject_floating_point": true,
+        "reject_negative_balances": true
+      }
+    },
+    {
+      "id": "POL-SYN-001",
+      "title": "Synthetic-only execution guard",
+      "effect": "enforce",
+      "rules": {
+        "allow_live_credentials": false,
+        "allow_production_records": false,
+        "allow_external_network": false,
+        "require_synthetic_marker": true
+      }
+    }
+  ]
+}

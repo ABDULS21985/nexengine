@@ -1,0 +1,63 @@
+{
+  "name": "@veyndnex/sandbox",
+  "version": "0.1.0",
+  "description": "Vercel AI SDK adapter and zero-dependency TypeScript client for Nex ephemeral sandboxes (gVisor, Firecracker, Kata, Wasm, Confidential).",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://docs.veyndnex.com",
+  "bugs": {
+    "url": "https://veyndnex.com/contact/",
+    "email": "support@veyndnex.com"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "build:tests": "tsc -p tsconfig.test.json",
+    "test": "npm run build && npm run build:tests && node --test dist/tests/*.test.js"
+  },
+  "peerDependencies": {
+    "ai": ">=3.4.0",
+    "zod": ">=3.22.0"
+  },
+  "peerDependenciesMeta": {
+    "ai": {
+      "optional": true
+    },
+    "zod": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  },
+  "keywords": [
+    "nex",
+    "veyndnex",
+    "sandbox",
+    "vercel-ai-sdk",
+    "ai-sdk",
+    "code-execution",
+    "firecracker",
+    "gvisor",
+    "agent-tools"
+  ],
+  "license": "Apache-2.0"
+}
